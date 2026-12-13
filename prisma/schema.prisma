@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Ticket {
+  id              String    @id @default(cuid())
+  number          Int       @unique
+  subject         String
+  body            String
+  customerName    String
+  customerEmail   String
+  organization    String
+  product         String
+  channel         String
+  status          String
+  createdAt       DateTime
+  updatedAt       DateTime  @updatedAt
+  firstResponseAt DateTime?
+
+  classification Classification?
+  draft          Draft?
+  escalation     Escalation?
+  messages       Message[]
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  ticketId  String
+  ticket    Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  role      String
+  author    String
+  body      String
+  createdAt DateTime
+
+  @@index([ticketId])
+}
+
+model Classification {
+  id        String   @id @default(cuid())
+  ticketId  String   @unique
+  ticket    Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  category  String
+  priority  String
+  sentiment String
+  reasoning String
+  createdAt DateTime @default(now())
+}
+
+model Draft {
+  id        String   @id @default(cuid())
+  ticketId  String   @unique
+  ticket    Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  body      String
+  status    String
+  provider  String
+  citations String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Escalation {
+  id        String   @id @default(cuid())
+  ticketId  String   @unique
+  ticket    Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  note      String
+  createdAt DateTime @default(now())
+}
+
+model KbArticle {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  category  String
+  body      String
+  updatedAt DateTime
+}
