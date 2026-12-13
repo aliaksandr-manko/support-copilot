@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans-app);
+  --color-ink: #142033;
+  --color-navy: #10243e;
+  --color-navy-2: #1a3354;
+  --color-teal: #0f766e;
+  --color-teal-soft: #e7f4f1;
+  --color-paper: #f3f5f7;
+  --color-line: #e1e6ee;
+  --color-muted: #5c6b80;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans), "Segoe UI", sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
